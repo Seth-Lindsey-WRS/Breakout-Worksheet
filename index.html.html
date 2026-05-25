@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session 2 Breakout Activity</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0f1f35;
+    --navy-mid: #162840;
+    --navy-light: #1e3a56;
+    --orange: #e8873a;
+    --orange-light: #f0a060;
+    --cream: #f5f0e8;
+    --text-light: #c8d8e8;
+    --text-muted: #7a9ab8;
+    --border: rgba(200, 216, 232, 0.15);
+    --success: #4caf82;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background-color: var(--navy);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    min-height: 100vh;
+    padding: 0 0 80px 0;
+  }
+
+  /* Header */
+  .session-header {
+    background: var(--navy-mid);
+    border-bottom: 2px solid var(--orange);
+    padding: 24px 40px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .header-left h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--cream);
+    font-weight: 600;
+  }
+
+  .header-left p {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-top: 2px;
+  }
+
+  .group-selector {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  .group-selector label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .group-selector select {
+    background: var(--navy-light);
+    border: 1px solid var(--orange);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 500;
+    padding: 8px 36px 8px 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23e8873a' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    min-width: 240px;
+  }
+
+  .group-selector select:focus {
+    outline: none;
+    border-color: var(--orange-light);
+    box-shadow: 0 0 0 2px rgba(232, 135, 58, 0.2);
+  }
+
+  /* Main content */
+  .content {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 48px 32px;
+  }
+
+  /* Beat section */
+  .beat {
+    margin-bottom: 12px;
+  }
+
+  .beat-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .beat-badge {
+    background: var(--orange);
+    color: white;
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    padding: 4px 12px;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+
+  .beat-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--cream);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+
+  .beat-intro {
+    font-size: 0.95rem;
+    color: var(--text-light);
+    font-style: italic;
+    margin-bottom: 20px;
+    line-height: 1.6;
+  }
+
+  .beat-intro strong {
+    color: var(--orange);
+    font-style: normal;
+    font-weight: 600;
+  }
+
+  /* Question blocks */
+  .question-block {
+    background: var(--navy-mid);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 18px 22px;
+    margin-bottom: 14px;
+    transition: border-color 0.2s;
+  }
+
+  .question-block:focus-within {
+    border-color: rgba(232, 135, 58, 0.35);
+  }
+
+  .question-label {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--cream);
+    margin-bottom: 10px;
+    line-height: 1.4;
+  }
+
+  .question-label.orange {
+    color: var(--orange);
+  }
+
+  textarea {
+    width: 100%;
+    background: var(--navy);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 300;
+    line-height: 1.6;
+    padding: 12px 16px;
+    resize: vertical;
+    min-height: 90px;
+    transition: border-color 0.2s;
+  }
+
+  textarea.tall {
+    min-height: 130px;
+  }
+
+  textarea.short {
+    min-height: 68px;
+  }
+
+  textarea::placeholder {
+    color: var(--text-muted);
+    font-style: italic;
+  }
+
+  textarea:focus {
+    outline: none;
+    border-color: var(--orange);
+  }
+
+  /* Anchor callout */
+  .anchor {
+    background: var(--orange);
+    border-radius: 6px;
+    padding: 16px 22px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 20px;
+    line-height: 1.4;
+  }
+
+  .anchor.dark {
+    background: var(--navy-light);
+    border-left: 3px solid var(--orange);
+    border-radius: 0 4px 4px 0;
+    color: var(--text-light);
+    font-weight: 400;
+  }
+
+  .anchor.dark strong {
+    color: var(--orange);
+  }
+
+  /* Copy section */
+  .copy-section {
+    background: var(--navy-mid);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 20px 22px;
+    margin-top: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .copy-section p {
+    font-size: 0.83rem;
+    color: var(--text-muted);
+    flex: 1;
+    min-width: 200px;
+  }
+
+  .copy-btn {
+    background: var(--orange);
+    color: white;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 11px 24px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .copy-btn:hover { background: var(--orange-light); }
+  .copy-btn:active { transform: scale(0.98); }
+  .copy-btn.copied { background: var(--success); }
+
+  /* Stop here */
+  .stop-here {
+    margin: 44px 0;
+    position: relative;
+    text-align: center;
+  }
+
+  .stop-here::before {
+    content: '';
+    display: block;
+    height: 1px;
+    background: var(--border);
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+  }
+
+  .stop-here-inner {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--navy);
+    padding: 0 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .stop-icon {
+    width: 38px;
+    height: 38px;
+    background: var(--orange);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  .stop-text strong {
+    display: block;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--orange);
+    font-family: 'Playfair Display', serif;
+  }
+
+  .stop-text span {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* Two col */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  @media (max-width: 600px) {
+    .two-col { grid-template-columns: 1fr; }
+    .session-header { flex-direction: column; align-items: flex-start; }
+    .group-selector select { min-width: 100%; }
+  }
+
+  /* Group warning */
+  .group-warning {
+    background: rgba(232, 135, 58, 0.12);
+    border: 1px solid rgba(232, 135, 58, 0.35);
+    border-radius: 6px;
+    padding: 12px 18px;
+    font-size: 0.88rem;
+    color: var(--orange-light);
+    margin-bottom: 28px;
+    display: none;
+  }
+
+  .group-warning.visible { display: block; }
+
+  /* Divider inside beat */
+  .inner-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 20px 0;
+  }
+</style>
+</head>
+<body>
+
+<header class="session-header">
+  <div class="header-left">
+    <h1>Session 2 — Breakout Activity</h1>
+    <p>AI Foundations &amp; Governance · WCCF</p>
+  </div>
+  <div class="group-selector">
+    <label>Your Group:</label>
+    <select id="groupSelect" onchange="clearWarning()">
+      <option value="">-- Select your group --</option>
+      <option value="Finance & Operations">Finance &amp; Operations</option>
+      <option value="Programs & Outreach">Programs &amp; Outreach</option>
+      <option value="Development & Communications">Development &amp; Communications</option>
+    </select>
+  </div>
+</header>
+
+<div class="content">
+
+  <div class="group-warning" id="groupWarning">
+    Please select your group at the top before copying your answers.
+  </div>
+
+  <!-- ======= BEAT 1 ======= -->
+  <div class="beat">
+    <div class="beat-label">
+      <span class="beat-badge">Activity — Beat 1</span>
+    </div>
+    <h2 class="beat-title">Begin the List</h2>
+    <p class="beat-intro">Don't think about AI yet. Think about work that <strong>slows you down, wears you out, or feels harder than it should be.</strong></p>
+
+    <div class="question-block">
+      <div class="question-label">As a group, list everything that comes to mind. What's tedious? What takes longer than it should? What do you dread seeing in your inbox? What keeps getting pushed to tomorrow?</div>
+      <textarea id="b1list" class="tall" placeholder="List everything here — aim for at least 8–10 things before you stop. More is always better..."></textarea>
+    </div>
+
+    <div class="anchor">
+      Aim for at least 8–10 things before you stop. More is always better.
+    </div>
+
+    <div class="copy-section">
+      <p>When your group is done, copy and paste into the Zoom chat.</p>
+      <button class="copy-btn" id="btn1" onclick="copyBeat(1, this)">
+        &#10064; Copy Beat 1
+      </button>
+    </div>
+  </div>
+
+  <!-- STOP 1 -->
+  <div class="stop-here">
+    <div class="stop-here-inner">
+      <div class="stop-icon">✋</div>
+      <div class="stop-text">
+        <strong>Stop Here</strong>
+        <span>Paste into Zoom chat &amp; wait for the facilitator</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======= BEAT 2 ======= -->
+  <div class="beat">
+    <div class="beat-label">
+      <span class="beat-badge">Activity — Beat 2</span>
+    </div>
+    <h2 class="beat-title">What Kind of Problem Is It?</h2>
+    <p class="beat-intro">Look at your list. For each item, ask one question.</p>
+
+    <div class="two-col">
+      <div class="question-block">
+        <div class="question-label orange">Is this mostly an information problem?</div>
+        <div class="question-label" style="font-size:0.82rem; color:var(--text-muted); margin-bottom:10px;">Something involving text, data, documents, or formatting?</div>
+        <textarea id="b2info" placeholder="List the items from Beat 1 that feel like information problems..."></textarea>
+      </div>
+      <div class="question-block">
+        <div class="question-label orange">Or mostly a people &amp; judgment problem?</div>
+        <div class="question-label" style="font-size:0.82rem; color:var(--text-muted); margin-bottom:10px;">Something that requires relationships, context, or a decision only a human can make?</div>
+        <textarea id="b2judgment" placeholder="List the items that feel like people & judgment problems..."></textarea>
+      </div>
+    </div>
+
+    <div class="question-block">
+      <div class="question-label">Anything that felt like both, or genuinely unclear?</div>
+      <textarea id="b2unclear" class="short" placeholder="Note anything that didn't fit neatly into either column..."></textarea>
+    </div>
+
+    <div class="anchor">
+      Most items will lean one way. Some will feel like both. Or be unclear. That's fine — just note it.
+    </div>
+
+    <div class="copy-section">
+      <p>When your group is done, copy and paste into the Zoom chat.</p>
+      <button class="copy-btn" id="btn2" onclick="copyBeat(2, this)">
+        &#10064; Copy Beat 2
+      </button>
+    </div>
+  </div>
+
+  <!-- STOP 2 -->
+  <div class="stop-here">
+    <div class="stop-here-inner">
+      <div class="stop-icon">✋</div>
+      <div class="stop-text">
+        <strong>Stop Here</strong>
+        <span>Paste into Zoom chat &amp; wait for the facilitator</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======= BEAT 3 ======= -->
+  <div class="beat">
+    <div class="beat-label">
+      <span class="beat-badge">Activity — Beat 3</span>
+    </div>
+    <h2 class="beat-title">Which Ones Keep Coming Up?</h2>
+    <p class="beat-intro">Look at only your <strong>information problems.</strong> Which five does your group gravitate toward and why?</p>
+
+    <div class="question-block">
+      <div class="question-label">Which of these feels like such a hassle that you dread dealing with it?</div>
+      <textarea id="b3q1" class="short" placeholder="Your group's answer..."></textarea>
+    </div>
+
+    <div class="question-block">
+      <div class="question-label">Which of these seems like it should be an easy fix by now?</div>
+      <textarea id="b3q2" class="short" placeholder="Your group's answer..."></textarea>
+    </div>
+
+    <div class="question-block">
+      <div class="question-label">Which of these do you not know how to solve, but getting help with it would feel amazing?</div>
+      <textarea id="b3q3" class="short" placeholder="Your group's answer..."></textarea>
+    </div>
+
+    <div class="question-block">
+      <div class="question-label">Have you tried solving any of these already? What happened?</div>
+      <textarea id="b3q4" class="short" placeholder="Your group's answer..."></textarea>
+    </div>
+
+    <div class="question-block">
+      <div class="question-label orange">Your shortlist — which five items are you carrying forward?</div>
+      <textarea id="b3shortlist" placeholder="List your group's five flagged items here..."></textarea>
+    </div>
+
+    <div class="anchor">
+      We are not committing to anything — just chopping it down to five items.
+    </div>
+
+    <div class="copy-section">
+      <p>When your group is done, copy and paste into the Zoom chat.</p>
+      <button class="copy-btn" id="btn3" onclick="copyBeat(3, this)">
+        &#10064; Copy Beat 3
+      </button>
+    </div>
+  </div>
+
+  <!-- STOP 3 -->
+  <div class="stop-here">
+    <div class="stop-here-inner">
+      <div class="stop-icon">✋</div>
+      <div class="stop-text">
+        <strong>Stop Here</strong>
+        <span>Paste into Zoom chat &amp; wait for the facilitator</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======= BEAT 4 ======= -->
+  <div class="beat">
+    <div class="beat-label">
+      <span class="beat-badge">Activity — Beat 4</span>
+    </div>
+    <h2 class="beat-title">The Gut Check: Risk &amp; Feeling</h2>
+    <p class="beat-intro">For each of your five flagged items, one quick question: <strong>If AI helped with this and got it wrong... how bad would that be?</strong></p>
+
+    <div class="question-block">
+      <div class="question-label">Small deal — easy to catch, low stakes, internal audience. Which of your five fit here?</div>
+      <textarea id="b4small" class="short" placeholder="Your group's answer..."></textarea>
+    </div>
+
+    <div class="question-block">
+      <div class="question-label">Big deal — hard to catch, high stakes, external impact or sensitive information. Which fit here?</div>
+      <textarea id="b4big" class="short" placeholder="Your group's answer..."></textarea>
+    </div>
+
+    <div class="question-block">
+      <div class="question-label">Unclear — genuinely uncertain, worth more conversation. Which fit here?</div>
+      <textarea id="b4unclear" class="short" placeholder="Your group's answer..."></textarea>
+    </div>
+
+    <div class="question-block">
+      <div class="question-label orange">And how does that make your group feel — confident or queasy? Note it for each item.</div>
+      <textarea id="b4feeling" placeholder="Your group's honest gut reaction to each item..."></textarea>
+    </div>
+
+    <div class="anchor">
+      Mark down both the perceived risk and how it makes your group feel.
+    </div>
+
+    <div class="copy-section">
+      <p>When your group is done, copy and paste into the Zoom chat.</p>
+      <button class="copy-btn" id="btn4" onclick="copyBeat(4, this)">
+        &#10064; Copy Beat 4
+      </button>
+    </div>
+  </div>
+
+  <!-- STOP 4 -->
+  <div class="stop-here">
+    <div class="stop-here-inner">
+      <div class="stop-icon">✋</div>
+      <div class="stop-text">
+        <strong>Stop Here</strong>
+        <span>Paste into Zoom chat &amp; wait for the facilitator</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======= BEAT 5 ======= -->
+  <div class="beat">
+    <div class="beat-label">
+      <span class="beat-badge">Activity — Beat 5</span>
+    </div>
+    <h2 class="beat-title">What Would Actually Be Different?</h2>
+    <p class="beat-intro">For each item that survived the gut check, finish this sentence in one line: <strong>"Improvement in this area would look like ___________."</strong></p>
+
+    <div class="question-block">
+      <div class="question-label">Complete the sentence for each surviving item. Better might mean: faster first draft, less repetitive process, more consistent output, easier to hand off, more time for the work that matters, or something else entirely.</div>
+      <textarea id="b5better" class="tall" placeholder="Item 1: Improvement would look like...&#10;Item 2: Improvement would look like...&#10;Item 3: Improvement would look like..."></textarea>
+    </div>
+
+    <div class="anchor">
+      You are also allowed to say "I don't know but I want to find out."
+    </div>
+
+    <div class="copy-section">
+      <p>When your group is done, copy and paste into the Zoom chat.</p>
+      <button class="copy-btn" id="btn5" onclick="copyBeat(5, this)">
+        &#10064; Copy Beat 5
+      </button>
+    </div>
+  </div>
+
+  <!-- STOP 5 -->
+  <div class="stop-here">
+    <div class="stop-here-inner">
+      <div class="stop-icon">✋</div>
+      <div class="stop-text">
+        <strong>Stop Here</strong>
+        <span>Paste into Zoom chat &amp; wait for the facilitator</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======= BEAT 6 ======= -->
+  <div class="beat">
+    <div class="beat-label">
+      <span class="beat-badge">Activity — Beat 6</span>
+    </div>
+    <h2 class="beat-title">What Are You Putting on the Map?</h2>
+    <p class="beat-intro">Your job is to identify <strong>two opportunities</strong> from your remaining list to nominate to the full opportunity map.</p>
+
+    <div class="question-block">
+      <div class="question-label orange">Your two nominations</div>
+      <textarea id="b6nominations" class="short" placeholder="Nomination 1:&#10;Nomination 2:"></textarea>
+    </div>
+
+    <div class="inner-divider"></div>
+
+    <div class="question-block">
+      <div class="question-label">Why does your group think these are worth exploring first?</div>
+      <textarea id="b6why" class="short" placeholder="Your group's answer..."></textarea>
+    </div>
+
+    <div class="question-block">
+      <div class="question-label">What would you need to know before determining if they're actually possible?</div>
+      <textarea id="b6need" class="short" placeholder="Your group's answer..."></textarea>
+    </div>
+
+    <div class="question-block">
+      <div class="question-label">What context would AI need to do this well — and is that information safe and accessible?</div>
+      <textarea id="b6context" class="short" placeholder="Your group's answer..."></textarea>
+    </div>
+
+    <div class="question-block">
+      <div class="question-label">Are there any data privacy or security questions that need answering first?</div>
+      <textarea id="b6privacy" class="short" placeholder="Your group's answer..."></textarea>
+    </div>
+
+    <div class="question-block">
+      <div class="question-label">Who in your organization would need to be involved or give the green light?</div>
+      <textarea id="b6who" class="short" placeholder="Your group's answer..."></textarea>
+    </div>
+
+    <div class="anchor">
+      Finally — how was that process for you?
+    </div>
+
+    <div class="copy-section">
+      <p>When your group is done, copy and paste into the Zoom chat.</p>
+      <button class="copy-btn" id="btn6" onclick="copyBeat(6, this)">
+        &#10064; Copy Beat 6
+      </button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function clearWarning() {
+    document.getElementById('groupWarning').classList.remove('visible');
+  }
+
+  function getGroup() {
+    return document.getElementById('groupSelect').value;
+  }
+
+  function val(id) {
+    const el = document.getElementById(id);
+    return el && el.value.trim() ? el.value.trim() : '(no answer provided)';
+  }
+
+  function line() {
+    return '─'.repeat(50);
+  }
+
+  function copyBeat(beat, btn) {
+    const group = getGroup();
+    if (!group) {
+      document.getElementById('groupWarning').classList.add('visible');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    let text = '';
+
+    if (beat === 1) {
+      text =
+`BEAT 1 — ${group}
+Session 2 Breakout: Begin the List
+${line()}
+
+Everything our group listed:
+${val('b1list')}`;
+    }
+
+    if (beat === 2) {
+      text =
+`BEAT 2 — ${group}
+Session 2 Breakout: What Kind of Problem Is It?
+${line()}
+
+Information problems:
+${val('b2info')}
+
+People & judgment problems:
+${val('b2judgment')}
+
+Both / unclear:
+${val('b2unclear')}`;
+    }
+
+    if (beat === 3) {
+      text =
+`BEAT 3 — ${group}
+Session 2 Breakout: Which Ones Keep Coming Up?
+${line()}
+
+Which feels like such a hassle we dread it?
+${val('b3q1')}
+
+Which seems like it should be an easy fix by now?
+${val('b3q2')}
+
+Which would feel amazing to get help with?
+${val('b3q3')}
+
+Have we tried solving any of these already?
+${val('b3q4')}
+
+Our shortlist of five:
+${val('b3shortlist')}`;
+    }
+
+    if (beat === 4) {
+      text =
+`BEAT 4 — ${group}
+Session 2 Breakout: The Gut Check — Risk & Feeling
+${line()}
+
+Small deal (easy to catch, low stakes, internal):
+${val('b4small')}
+
+Big deal (hard to catch, high stakes, external/sensitive):
+${val('b4big')}
+
+Unclear (genuinely uncertain):
+${val('b4unclear')}
+
+How it makes our group feel (confident or queasy):
+${val('b4feeling')}`;
+    }
+
+    if (beat === 5) {
+      text =
+`BEAT 5 — ${group}
+Session 2 Breakout: What Would Actually Be Different?
+${line()}
+
+"Improvement in this area would look like..."
+${val('b5better')}`;
+    }
+
+    if (beat === 6) {
+      text =
+`BEAT 6 — ${group}
+Session 2 Breakout: What Are You Putting on the Map?
+${line()}
+
+Our two nominations:
+${val('b6nominations')}
+
+Why we think these are worth exploring first:
+${val('b6why')}
+
+What we'd need to know before they're possible:
+${val('b6need')}
+
+What context AI would need (and whether it's safe/accessible):
+${val('b6context')}
+
+Data privacy or security questions:
+${val('b6privacy')}
+
+Who would need to be involved or give the green light:
+${val('b6who')}`;
+    }
+
+    navigator.clipboard.writeText(text).then(() => {
+      btn.classList.add('copied');
+      btn.textContent = '✓ Copied!';
+      setTimeout(() => {
+        btn.classList.remove('copied');
+        btn.innerHTML = `&#10064; Copy Beat ${beat}`;
+      }, 2500);
+    }).catch(() => {
+      alert('Copy failed — please select your answers manually and copy them.');
+    });
+  }
+</script>
+
+</body>
+</html>
